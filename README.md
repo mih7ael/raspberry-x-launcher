@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/raspberry-x-launcher-banner.png" alt="Raspberry X Launcher" width="640">
+  <img src="docs/banner.webp" alt="Raspberry X Launcher: lightweight, optimized, fast. 0% CPU and 7 MB RAM when idle in the tray" width="830">
 </p>
 
 <p align="center">
