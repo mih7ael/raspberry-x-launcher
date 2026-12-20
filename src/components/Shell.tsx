@@ -2,7 +2,8 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useEffect, useState } from "react";
 import type { LaunchStatus } from "../api/types";
-import { navigate, openLaunchReport, openProfile, openSettings, updateSettings } from "../store/actions";
+import { api } from "../api/client";
+import { navigate, notifyError, openLaunchReport, openProfile, openSettings, updateSettings } from "../store/actions";
 import { setState, useSettings, useStore, type Page, type SettingsSection } from "../store/store";
 import { IconButton } from "./Controls";
 import { Icon, type IconName } from "./Icon";
@@ -218,6 +219,31 @@ function NavItems({ compact }: { compact: boolean }) {
   );
 }
 
+/** A newer version is on GitHub: one quiet card that opens the download page. */
+function UpdateNote({ collapsed }: { collapsed: boolean }) {
+  const update = useStore((s) => s.update);
+  if (!update) return null;
+  const open = () => void api.openLink("releases").catch(notifyError);
+  const label = t("Update {version} available", { version: update });
+  return (
+    <div className="now-playing">
+      {collapsed ? (
+        <button type="button" className="np-dot update-dot" title={label} aria-label={label} onClick={open}>
+          <Icon name="download" size={15} />
+        </button>
+      ) : (
+        <button type="button" className="np-item" onClick={open} title={t("Open the download page")}>
+          <div className="np-head">
+            <Icon name="download" size={14} className="update-icon" />
+            <span className="truncate np-name">{label}</span>
+          </div>
+          <div className="np-label faint update-label">{t("Click to download")}</div>
+        </button>
+      )}
+    </div>
+  );
+}
+
 /** Left sidebar navigation. */
 export function Sidebar() {
   const collapsed = useSettings().sidebarCollapsed;
@@ -231,6 +257,7 @@ export function Sidebar() {
       </div>
       <div className="sidebar-fill" data-tauri-drag-region />
       <NowPlaying collapsed={collapsed} />
+      <UpdateNote collapsed={collapsed} />
       <div className="sidebar-foot">
         <IconButton
           icon="sidebar"

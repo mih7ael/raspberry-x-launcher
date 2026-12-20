@@ -529,7 +529,6 @@
  "Look up covers for games without artwork from Steam, GOG and Epic Games. Only the image is downloaded; it is stored in the Raspberry X data folder. When nothing matches, the game's own icon is used.": "Traži naslovnice za igre bez slike na Steamu, GOG-u i Epic Gamesu. Preuzima se samo slika; sprema se u podatkovnu mapu Raspberry X-a. Kad ništa ne odgovara, koristi se vlastita ikona igre.",
  "Detection reads each platform's own install records on every drive, plus the extra folders above. Games installed by copying files without a platform, or by platforms not listed here, can be added with an extra folder or manually. Xbox / Microsoft Store games are found when installed in an Xbox games folder.": "Otkrivanje čita instalacijske zapise svake platforme na svim diskovima te dodatne mape iznad. Igre instalirane kopiranjem datoteka bez platforme ili putem platformi koje ovdje nisu navedene mogu se dodati preko dodatne mape ili ručno. Igre s Xboxa / Microsoft Storea pronalaze se kad su instalirane u mapu Xbox igara.",
  "Version {version}": "Verzija {version}",
- "No account, no tracking. The only network access is the optional cover art download.": "Bez računa, bez praćenja. Jedini mrežni pristup je neobavezno preuzimanje naslovnica.",
  "Data folder:": "Podatkovna mapa:",
  "Open data folder": "Otvori podatkovnu mapu",
  "Quick menu shortcut": "Prečac brzog izbornika",
@@ -841,5 +840,12 @@
  "Total playtime includes time Steam and GOG Galaxy recorded before you used Raspberry X.": "Ukupno vrijeme igranja uključuje vrijeme koje su Steam i GOG Galaxy zabilježili prije Raspberry X-a.",
  "Discord: help and bug reports": "Discord: pomoć i prijava grešaka",
  "Check for updates": "Provjeri ažuriranja",
- "Unknown link.": "Nepoznata poveznica."
+ "Unknown link.": "Nepoznata poveznica.",
+ "Update {version} available": "Dostupno ažuriranje {version}",
+ "Open the download page": "Otvori stranicu za preuzimanje",
+ "Click to download": "Klikni za preuzimanje",
+ "When Raspberry X starts, ask GitHub once whether a newer version is out. Nothing runs in the background, and nothing about you or your games is sent.": "Kad se Raspberry X pokrene, jednom pita GitHub postoji li novija verzija. Ništa ne radi u pozadini i ništa o tebi ili tvojim igrama se ne šalje.",
+ "No account, no tracking. Raspberry X only goes online to download cover art and to check for updates, and you can turn both off.": "Bez računa, bez praćenja. Raspberry X ide na internet samo za preuzimanje naslovnica i provjeru ažuriranja, a oboje možeš isključiti.",
+ "Download update": "Preuzmi ažuriranje",
+ "Releases on GitHub": "Izdanja na GitHubu"
 }

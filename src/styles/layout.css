@@ -519,6 +519,14 @@ button.np-dot {
   cursor: pointer;
   border-radius: var(--r-lg);
 }
+.update-dot,
+.update-icon {
+  color: var(--accent);
+  flex: none;
+}
+.update-label {
+  margin-left: 22px;
+}
 button.np-dot:hover {
   background: var(--hover);
 }

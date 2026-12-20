@@ -136,6 +136,10 @@ export async function init() {
   if (openPage === "quick") void openSettings("quick");
   else if (openPage === "settings") void openSettings("general");
   else if (openPage) void navigate(openPage as Page);
+  // One request; the backend keeps the answer, so a rebuilt window does not ask again.
+  if (getState().settings?.checkUpdates) {
+    void api.checkUpdate().then((update) => setState({ update }), () => undefined);
+  }
 }
 
 export async function refreshFromBackend() {

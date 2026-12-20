@@ -76,6 +76,8 @@ pub struct Settings {
     pub download_artwork: bool,
     /// Read playtime Steam and GOG Galaxy keep on this PC during scans.
     pub import_playtime: bool,
+    /// Ask GitHub once at startup whether a newer version exists.
+    pub check_updates: bool,
     // Launching
     pub game_start_timeout_secs: u32,
     /// System-wide shortcut that opens the quick menu.
@@ -105,6 +107,7 @@ impl Default for Settings {
             scan_on_startup: true,
             download_artwork: true,
             import_playtime: true,
+            check_updates: true,
             game_start_timeout_secs: 180,
             quick_launcher: true,
             quick_launcher_shortcut: "Ctrl+Space".into(),

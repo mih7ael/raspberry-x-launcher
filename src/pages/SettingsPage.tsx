@@ -9,7 +9,7 @@ import { SETTINGS_SECTIONS } from "../components/Shell";
 import { DETECTABLE, PLATFORM_LABELS } from "../lib/format";
 import { pickFolder } from "../lib/pickers";
 import { confirmAction, notify, notifyError, replaceSettings, scanLibrary, updateSettings } from "../store/actions";
-import { useSettings, useStore } from "../store/store";
+import { setState, useSettings, useStore } from "../store/store";
 
 /** One section at a time; the section is chosen under Settings in the sidebar. */
 export function SettingsPage() {
@@ -72,6 +72,21 @@ function GeneralSection() {
         description={t("The close button hides Raspberry X to the tray, so the quick menu and play time tracking keep working. It uses very little while hidden. To quit, right-click the tray icon and choose Exit.")}
       >
         <Toggle label={t("Keep running in the tray when closed")} checked={s.closeToTray} onChange={(v) => updateSettings({ closeToTray: v })} />
+      </SettingRow>
+      <SettingRow
+        title={t("Check for updates")}
+        description={t("When Raspberry X starts, ask GitHub once whether a newer version is out. Nothing runs in the background, and nothing about you or your games is sent.")}
+      >
+        <Toggle
+          label={t("Check for updates")}
+          checked={s.checkUpdates}
+          onChange={(v) => {
+            void updateSettings({ checkUpdates: v }).then(() => {
+              if (v) void api.checkUpdate().then((update) => setState({ update }), () => undefined);
+              else setState({ update: null });
+            });
+          }}
+        />
       </SettingRow>
       <SettingRow title={t("Restore default settings")} description={t("Your games and profiles are not affected.")}>
         <Button busy={busy} onClick={() => void resetDefaults()}>
@@ -278,14 +293,18 @@ function DetectionSection() {
 
 function AboutSection() {
   const version = useStore((s) => s.version);
+  const update = useStore((s) => s.update);
   const dataDir = useStore((s) => s.dataDir);
   return (
     <section className="settings-section">
       <div className="about">
         <Wordmark className="about-logo" />
         <div className="about-text">
-          <div>{t("Version {version}", { version: version })}</div>
-          <div className="faint">{t("No account, no tracking. The only network access is the optional cover art download.")}</div>
+          <div>
+{t("Version {version}", { version: version })}
+{update && <span className="about-update">{" · "}{t("Update {version} available", { version: update })}</span>}
+          </div>
+          <div className="faint">{t("No account, no tracking. Raspberry X only goes online to download cover art and to check for updates, and you can turn both off.")}</div>
           <div className="faint about-path">
 {t("Data folder:")}{" "}<span className="mono">{dataDir}</span>
           </div>
@@ -295,7 +314,7 @@ function AboutSection() {
 {t("Discord: help and bug reports")}
 </Button>
           <Button icon="download" onClick={() => void api.openLink("releases").catch(notifyError)}>
-{t("Check for updates")}
+{update ? t("Download update") : t("Releases on GitHub")}
 </Button>
           <Button icon="folder" onClick={() => void api.openDataFolder().catch(notifyError)}>
 {t("Open data folder")}

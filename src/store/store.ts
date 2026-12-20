@@ -46,6 +46,8 @@ export interface State {
   notesFor: number | null;
   launches: Record<number, LaunchStatus>;
   version: string;
+  /** A newer version on GitHub (checked once at startup), or null. */
+  update: string | null;
   dataDir: string;
   page: Page;
   search: string;
@@ -87,6 +89,7 @@ let state: State = {
   notesFor: null,
   launches: {},
   version: "",
+  update: null,
   dataDir: "",
   page: "home",
   search: "",

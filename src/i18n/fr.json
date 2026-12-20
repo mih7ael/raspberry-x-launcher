@@ -529,7 +529,6 @@
  "Look up covers for games without artwork from Steam, GOG and Epic Games. Only the image is downloaded; it is stored in the Raspberry X data folder. When nothing matches, the game's own icon is used.": "Cherche des jaquettes sur Steam, GOG et Epic Games pour les jeux sans image. Seule l'image est téléchargée ; elle est stockée dans le dossier de données de Raspberry X. Si rien ne correspond, l'icône du jeu est utilisée.",
  "Detection reads each platform's own install records on every drive, plus the extra folders above. Games installed by copying files without a platform, or by platforms not listed here, can be added with an extra folder or manually. Xbox / Microsoft Store games are found when installed in an Xbox games folder.": "La détection lit les données d'installation de chaque plateforme sur tous les lecteurs, ainsi que les dossiers supplémentaires ci-dessus. Les jeux installés par simple copie de fichiers ou via des plateformes non listées ici peuvent être ajoutés avec un dossier supplémentaire ou manuellement. Les jeux Xbox / Microsoft Store sont trouvés s'ils sont installés dans un dossier de jeux Xbox.",
  "Version {version}": "Version {version}",
- "No account, no tracking. The only network access is the optional cover art download.": "Aucun compte, aucun pistage. Le seul accès réseau est le téléchargement facultatif des jaquettes.",
  "Data folder:": "Dossier de données :",
  "Open data folder": "Ouvrir le dossier de données",
  "Quick menu shortcut": "Raccourci du menu rapide",
@@ -824,5 +823,12 @@
  "Total playtime includes time Steam and GOG Galaxy recorded before you used Raspberry X.": "Le temps de jeu total comprend le temps enregistré par Steam et GOG Galaxy avant Raspberry X.",
  "Discord: help and bug reports": "Discord : aide et signalement de bugs",
  "Check for updates": "Rechercher des mises à jour",
- "Unknown link.": "Lien inconnu."
+ "Unknown link.": "Lien inconnu.",
+ "Update {version} available": "Mise à jour {version} disponible",
+ "Open the download page": "Ouvrir la page de téléchargement",
+ "Click to download": "Cliquez pour télécharger",
+ "When Raspberry X starts, ask GitHub once whether a newer version is out. Nothing runs in the background, and nothing about you or your games is sent.": "Au démarrage de Raspberry X, demande une fois à GitHub si une version plus récente existe. Rien ne tourne en arrière-plan et rien sur vous ou vos jeux n'est envoyé.",
+ "No account, no tracking. Raspberry X only goes online to download cover art and to check for updates, and you can turn both off.": "Pas de compte, pas de suivi. Raspberry X ne se connecte que pour télécharger les jaquettes et rechercher les mises à jour, et vous pouvez désactiver les deux.",
+ "Download update": "Télécharger la mise à jour",
+ "Releases on GitHub": "Versions sur GitHub"
 }

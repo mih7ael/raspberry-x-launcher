@@ -33,7 +33,7 @@
 
 - No account, no ads, no telemetry.
 - Nothing runs in the background. When Raspberry X is closed to the tray, its window is unloaded.
-- Everything stays on your PC. The only internet use is downloading cover art from the stores' own servers.
+- Everything stays on your PC. Raspberry X only goes online to download cover art from the stores' own servers and to ask GitHub once at startup whether there is a newer version. You can turn both off in Settings.
 
 ## Install
 

@@ -800,6 +800,10 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.about-update {
+  color: var(--accent-text);
+  font-weight: 600;
+}
 .about-path {
   font-size: var(--fs-sm);
 }

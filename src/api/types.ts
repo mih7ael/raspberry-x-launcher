@@ -146,6 +146,8 @@ export interface Settings {
   scanOnStartup: boolean;
   downloadArtwork: boolean;
   importPlaytime: boolean;
+  /** Ask GitHub once at startup whether a newer version exists. */
+  checkUpdates: boolean;
   gameStartTimeoutSecs: number;
   quickLauncher: boolean;
   quickLauncherShortcut: string;

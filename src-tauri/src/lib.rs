@@ -21,6 +21,7 @@ mod state;
 mod storage;
 mod system;
 mod transfer;
+mod update;
 mod webview;
 
 use state::AppState;
@@ -503,6 +504,7 @@ pub fn run() {
             commands::reset_settings,
             commands::open_data_folder,
             commands::open_link,
+            commands::check_update,
             commands::exit_app,
         ])
         .build(tauri::generate_context!())

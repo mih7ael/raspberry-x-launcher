@@ -885,6 +885,17 @@ pub async fn open_link(link: String) -> Cmd<()> {
     launch::process::shell_execute(url, None, None).map(|_| ()).map_err(AppError::new)
 }
 
+/// The newer Raspberry X version, if GitHub has one. Asked at most once per
+/// run, and never when the setting is off.
+#[tauri::command]
+pub async fn check_update(app: AppHandle, state: State<'_, AppState>) -> Cmd<Option<String>> {
+    if !state.settings().check_updates {
+        return Ok(None);
+    }
+    let current = app.package_info().version.to_string();
+    blocking(move || Ok(crate::update::check(&current))).await
+}
+
 #[tauri::command]
 pub async fn exit_app(app: AppHandle) -> Cmd<()> {
     app.exit(0);

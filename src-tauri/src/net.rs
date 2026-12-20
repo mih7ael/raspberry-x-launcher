@@ -1,7 +1,8 @@
 //! Minimal HTTPS GET client on top of WinHTTP (part of Windows: system TLS,
 //! proxy settings and certificate store, no extra libraries).
 //!
-//! Only used to download game artwork. Requests are restricted to a fixed
+//! Used to download game artwork and to ask GitHub for the newest
+//! Raspberry X version. Requests are restricted to a fixed
 //! list of artwork hosts, have short timeouts and a size limit, and never
 //! send cookies or user data.
 
@@ -21,6 +22,7 @@ fn host_allowed(host: &str) -> bool {
         "api.gog.com",
         "images.gog-statics.com",
         "cdn2.unrealengine.com",
+        "api.github.com",
     ];
     let h = host.to_ascii_lowercase();
     EXACT.contains(&h.as_str()) || h.ends_with(".epicgames.com")
