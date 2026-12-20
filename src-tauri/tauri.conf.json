@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Raspberry X Launcher",
+  "mainBinaryName": "Raspberry X Launcher",
+  "version": "1.0.0",
+  "identifier": "com.raspberryx.launcher",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Raspberry X Launcher",
+        "width": 1240,
+        "height": 780,
+        "minWidth": 940,
+        "minHeight": 600,
+        "center": true,
+        "decorations": false,
+        "visible": false,
+        "backgroundColor": "#020102"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: http://rxart.localhost rxart:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost",
+      "dangerousDisableAssetCspModification": false
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "publisher": "Raspberry X",
+    "copyright": "Copyright © 2026 Raspberry X",
+    "category": "Game",
+    "shortDescription": "One click launches your entire gaming setup",
+    "longDescription": "Raspberry X Launcher centralizes your installed PC games and launches each game together with the companion apps you choose.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "wix": { "language": "en-US", "upgradeCode": "0ff1f5b6-6c3f-55dc-8b06-b9ea7472dc9e" },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "installer-hooks.nsh",
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

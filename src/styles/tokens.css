@@ -1,0 +1,81 @@
+/* Design tokens. One dark theme: the near-black and raspberry red of the Raspberry X logo. */
+:root {
+  --accent: rgb(218 19 64);
+  --accent-rgb: 218 19 64;
+  /* The accent for icons and text: lighter, so it stays readable on black. */
+  --accent-text: #ff4d73;
+  --on-accent: #ffffff;
+  --accent-soft: rgb(var(--accent-rgb) / 0.14);
+  --accent-border: rgb(var(--accent-rgb) / 0.45);
+  --accent-hover: color-mix(in srgb, var(--accent) 86%, white);
+
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --fs-xs: 11.5px;
+  --fs-sm: 12.5px;
+  --fs-md: 13.5px;
+  --fs-lg: 15px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+  --r-pill: 999px;
+
+  --control-h: 32px;
+  --row-h: 52px;
+  --content-pad: 28px;
+  --sidebar-w: 224px;
+  --titlebar-h: 44px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 120ms;
+
+  --danger: #ff7a45;
+  --success: #30a46c;
+  --warning: #f0a020;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #020102;
+  --bg-sidebar: #050304;
+  --surface: #130f10;
+  --surface-2: #1a1416;
+  --surface-3: #251c1f;
+  --border: #261d20;
+  --border-strong: #3d2e33;
+  --text: #f4f0f1;
+  --text-2: #b3a7aa;
+  --text-3: #84777b;
+  --art-fallback: #1d1417;
+  --shadow: 0 10px 40px rgb(0 0 0 / 0.5);
+  --overlay: rgb(5 2 3 / 0.66);
+  --hover: rgb(255 255 255 / 0.05);
+  --hover-strong: rgb(255 255 255 / 0.08);
+  --active: rgb(255 255 255 / 0.08);
+  --bg-nav: rgb(5 3 4 / 0.5);
+  --surface-popover: #181214;
+  --surface-dialog: #130f10;
+  --surface-toast: #1a1416;
+  --surface-input: var(--surface-2);
+  --scrollbar: #3a2c30;
+  --scrollbar-hover: #574248;
+  --card-border: var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+  }
+}
