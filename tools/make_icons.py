@@ -20,8 +20,8 @@ PNGS = [("32x32.png", 32), ("128x128.png", 128), ("128x128@2x.png", 256), ("icon
 
 
 def main():
-    large = Image.open(BRAND / "raspberry-x-icon-1024.png").convert("RGBA")
-    small = Image.open(BRAND / "raspberry-x-icon-small-1024.png").convert("RGBA")
+    large = Image.open(BRAND / "raspberry-x-icon-app.png").convert("RGBA")
+    small = Image.open(BRAND / "raspberry-x-icon-small-app.png").convert("RGBA")
 
     def make(size):
         return (small if size <= 48 else large).resize((size, size), Image.LANCZOS)
