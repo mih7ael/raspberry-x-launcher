@@ -2,9 +2,9 @@
 
     python tools/make_icons.py
 
-Needs Pillow. Sizes up to 48 px (taskbar, tray, Explorer lists) use the
-"small" artwork: the RX mark fills more of the tile and has no leaf, which
-would only be a grey smudge there.
+Needs Pillow. The artwork is the original logo on a rounded tile with some
+space around it, so it is not bigger than other icons. Sizes up to 24 px (tray,
+Explorer lists) use the "small" artwork, where the RX mark fills more of the tile.
 """
 import io
 import struct
@@ -24,7 +24,7 @@ def main():
     small = Image.open(BRAND / "raspberry-x-icon-small-app.png").convert("RGBA")
 
     def make(size):
-        return (small if size <= 48 else large).resize((size, size), Image.LANCZOS)
+        return (small if size <= 24 else large).resize((size, size), Image.LANCZOS)
 
     for name, size in PNGS:
         make(size).save(OUT / name, optimize=True)
