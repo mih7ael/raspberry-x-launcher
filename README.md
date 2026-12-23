@@ -11,7 +11,7 @@
 <p align="center">All your games in one library. One click starts your game and the apps you use with it.</p>
 
 <p align="center">
-  <img src="docs/demo.webp" alt="A tour of Raspberry X Launcher: home, library, storage, profiles, activity, settings and the quick menu" width="830">
+  <img src="docs/tour.webp" alt="A tour of Raspberry X Launcher: home, library, storage, collections, profiles, activity, settings, starting a game and the quick menu" width="830">
 </p>
 
 ## Install
