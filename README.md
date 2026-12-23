@@ -1,52 +1,58 @@
-<p align="center">
-  <img src="docs/banner.webp" alt="RX Launcher: lightweight, optimized, fast." width="830">
-</p>
+<h1 align="center">
+  <img src="docs/banner.webp" alt="Raspberry X Launcher: lightweight, optimized, fast" width="830">
+</h1>
 
 <p align="center">
-  <b>One click starts your game and everything you use with it.</b><br>
-  A lightweight game launcher for Windows. All your games in one library, and your apps opened and closed with them.
+  <a href="https://discord.gg/DSuF6XgXMG"><img alt="Discord: join" src="https://img.shields.io/badge/Discord-Join-E3114B?style=for-the-badge&logo=discord&logoColor=white"></a>
+  <a href="docs/README.md"><img alt="Documentation: read" src="https://img.shields.io/badge/Documentation-Read-E3114B?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
+  <a href="https://github.com/mih7ael/raspberry-x-launcher/releases/latest"><img alt="Download the latest version" src="https://img.shields.io/github/v/release/mih7ael/raspberry-x-launcher?style=for-the-badge&label=Download&logo=github&logoColor=white&color=E3114B"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/mih7ael/raspberry-x-launcher/releases"><b>⬇ Download for Windows</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://discord.gg/DSuF6XgXMG"><b>💬 Join the Discord</b></a>
-</p>
+<p align="center">All your games in one library. One click starts your game and the apps you use with it.</p>
 
 <p align="center">
   <img src="docs/demo.webp" alt="A tour of Raspberry X Launcher: home, library, storage, profiles, activity, settings and the quick menu" width="830">
 </p>
 
-## Features
+## Install
 
-- **Every game in one place.** Raspberry X finds games from Steam, Epic Games, GOG, EA app, Ubisoft Connect, Battle.net, Rockstar, Riot Games, Xbox, Amazon Games and Roblox. You can add any other game or folder by hand.
-- **Profiles.** Start a game together with the apps you use while playing, such as Discord, OBS or Spotify. Raspberry X closes them again when the game ends. Profiles can be picked automatically, for example on weekday evenings.
-- **Playtime and activity.** See every session, your weekly recap and your most played games. Playtime that Steam and GOG Galaxy already recorded is imported.
-- **Collections.** Make your own collections, drag games into them, or let smart collections fill themselves.
-- **Quick launcher.** Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> from anywhere to search and start a game.
-- **Controller mode.** Move around and start games with an Xbox-compatible controller.
-- **Gaming power plan.** Optionally switch Windows to a faster power plan while you play, and back afterwards.
-- **Desktop shortcuts** for any game or profile.
-- **7 languages:** English, Deutsch, Hrvatski, Français, Español, Русский, Norsk.
+1. Download the file ending in `x64-setup.exe` from the [latest release](https://github.com/mih7ael/raspberry-x-launcher/releases/latest).
+2. Open it. It installs for your Windows user only and needs no administrator rights.
+3. Open the launcher and choose **Scan for games**.
+
+You need 64-bit Windows 10 or 11. To install for all users, use the `.msi` file. It asks for administrator rights.
+
+> [!NOTE]
+> The installers are not signed, so Windows may show **"Windows protected your PC"**. Click **More info**, then **Run anyway**.
+
+## What it does
+
+| Feature | What you get | Read more |
+| --- | --- | --- |
+| One library | Finds games from Steam, Epic Games, GOG, EA app, Ubisoft Connect, Battle.net, Rockstar, Riot Games, Xbox, Amazon Games and Roblox. Add any other game by hand. | [Find games](docs/README.md#find-your-games) |
+| Profiles | Starts a game together with apps such as Discord, OBS or Spotify. It can close them after the game. | [Profiles](docs/README.md#profiles) |
+| Collections | Your own groups of games, or smart collections that fill themselves by rules. | [Collections](docs/README.md#collections) |
+| Activity | Your play sessions, playtime and most played games. Imports playtime from Steam and GOG Galaxy. | [Settings](docs/README.md#settings-worth-knowing) |
+| Quick menu | Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> to search and start a game from anywhere. | [Quick menu](docs/README.md#quick-menu) |
+| Controller mode | Use an Xbox-compatible controller in the launcher. | [Controller](docs/README.md#controller) |
+| Power plan | Can switch Windows to a power plan you choose while you play, and back after. | [Power plan](docs/README.md#power-plan-while-playing) |
+| Shortcuts | Desktop shortcuts for games and for apps-only profiles. | [Profiles](docs/README.md#profiles) |
+
+The launcher follows your Windows language: English, Deutsch, Hrvatski, Français, Español, Русский or Norsk.
 
 ## Light by design
 
 - No account, no ads, no telemetry.
-- Nothing runs in the background. When Raspberry X is closed to the tray, its window is unloaded.
-- Everything stays on your PC. Raspberry X only goes online to download cover art from the stores' own servers and to ask GitHub once at startup whether there is a newer version. You can turn both off in Settings.
+- In the tray, the window is unloaded after a short while. The launcher stays ready for the quick menu and playtime.
+- Your library stays on your PC. The launcher goes online only for cover art from the game stores, and to ask GitHub once per start for a new version. You can turn both off.
 
-## Install
+## Raspberry X OS
 
-1. Download the file ending in `x64-setup.exe` from the [releases page](https://github.com/mih7ael/raspberry-x-launcher/releases).
-2. Run it. It installs for your Windows user only and needs no administrator rights. The `.msi` is also there if you want to install for all users; that one asks for admin rights.
+Want a clean Windows 11 tuned for gaming, with an app for its settings? Look at [Raspberry X OS](https://github.com/mih7ael/raspberry-x-os). You do not need it for the launcher. The launcher works on normal Windows 10 and 11 too.
 
-> **"Windows protected your PC"?** The installer isn't code-signed yet, so Windows SmartScreen warns about it. Click **More info → Run anyway**. You can check every line of the code here, and each release is built by GitHub Actions from this repository.
+## Help and bugs
 
-Requires Windows 10 or 11 (64-bit).
-
-## Bugs and feedback
-
-Found a bug or have an idea? Post it in **#bug-reports** on the [Discord](https://discord.gg/DSuF6XgXMG) (one post per bug, please). You can also open an [issue](https://github.com/mih7ael/raspberry-x-launcher/issues) here on GitHub. In the app, Settings → About has a button that opens the Discord.
+Read the [documentation](docs/README.md) first. For questions, ideas and bugs, join our [Discord](https://discord.gg/DSuF6XgXMG). Bugs are only reported there.
 
 ## Build from source
 
@@ -57,8 +63,8 @@ npm ci
 npx tauri build
 ```
 
-The installers end up in `src-tauri/target/release/bundle/`.
+The installers are in `src-tauri/target/release/bundle/`.
 
 ## License
 
-[GPL-3.0](LICENSE). Game names and cover art shown here belong to their respective owners.
+[GPL-3.0](LICENSE). Game names and cover art belong to their owners.
