@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://discord.gg/DSuF6XgXMG"><img alt="Discord: join" src="https://img.shields.io/badge/Discord-Join-E3114B?style=for-the-badge&logo=discord&logoColor=white"></a>
   <a href="https://github.com/mih7ael/raspberry-x-launcher/releases/latest"><img alt="Download the latest version" src="https://img.shields.io/github/v/release/mih7ael/raspberry-x-launcher?style=for-the-badge&label=Download&logo=github&logoColor=white&color=E3114B"></a>
+  <a href="https://github.com/mih7ael/raspberry-x-os"><img alt="Raspberry X OS: view" src="docs/rx-os.svg"></a>
 </p>
 
 <p align="center">All your games in one library. One click starts your game and the apps you use with it.</p>
@@ -44,10 +45,6 @@ The launcher follows your Windows language: English, Deutsch, Hrvatski, Françai
 - No account, no ads, no telemetry.
 - In the tray, the window is unloaded after a short while. The launcher stays ready for the quick menu and playtime.
 - Your library stays on your PC. The launcher goes online only for cover art from the game stores, and to ask GitHub once per start for a new version. You can turn both off.
-
-## Raspberry X OS
-
-Want a clean Windows 11 tuned for gaming, with an app for its settings? Look at [Raspberry X OS](https://github.com/mih7ael/raspberry-x-os). You do not need it for the launcher. The launcher works on normal Windows 10 and 11 too.
 
 ## Help and bugs
 
