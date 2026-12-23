@@ -4,7 +4,6 @@
 
 <p align="center">
   <a href="https://discord.gg/DSuF6XgXMG"><img alt="Discord: join" src="https://img.shields.io/badge/Discord-Join-E3114B?style=for-the-badge&logo=discord&logoColor=white"></a>
-  <a href="docs/README.md"><img alt="Documentation: read" src="https://img.shields.io/badge/Documentation-Read-E3114B?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
   <a href="https://github.com/mih7ael/raspberry-x-launcher/releases/latest"><img alt="Download the latest version" src="https://img.shields.io/github/v/release/mih7ael/raspberry-x-launcher?style=for-the-badge&label=Download&logo=github&logoColor=white&color=E3114B"></a>
 </p>
 
@@ -27,16 +26,16 @@ You need 64-bit Windows 10 or 11. To install for all users, use the `.msi` file.
 
 ## What it does
 
-| Feature | What you get | Read more |
-| --- | --- | --- |
-| One library | Finds games from Steam, Epic Games, GOG, EA app, Ubisoft Connect, Battle.net, Rockstar, Riot Games, Xbox, Amazon Games and Roblox. Add any other game by hand. | [Find games](docs/README.md#find-your-games) |
-| Profiles | Starts a game together with apps such as Discord, OBS or Spotify. It can close them after the game. | [Profiles](docs/README.md#profiles) |
-| Collections | Your own groups of games, or smart collections that fill themselves by rules. | [Collections](docs/README.md#collections) |
-| Activity | Your play sessions, playtime and most played games. Imports playtime from Steam and GOG Galaxy. | [Settings](docs/README.md#settings-worth-knowing) |
-| Quick menu | Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> to search and start a game from anywhere. | [Quick menu](docs/README.md#quick-menu) |
-| Controller mode | Use an Xbox-compatible controller in the launcher. | [Controller](docs/README.md#controller) |
-| Power plan | Can switch Windows to a power plan you choose while you play, and back after. | [Power plan](docs/README.md#power-plan-while-playing) |
-| Shortcuts | Desktop shortcuts for games and for apps-only profiles. | [Profiles](docs/README.md#profiles) |
+| Feature | What you get |
+| --- | --- |
+| One library | Finds games from Steam, Epic Games, GOG, EA app, Ubisoft Connect, Battle.net, Rockstar, Riot Games, Xbox, Amazon Games and Roblox. Add any other game by hand. |
+| Profiles | Starts a game together with apps such as Discord, OBS or Spotify. It can close them after the game. |
+| Collections | Your own groups of games, or smart collections that fill themselves by rules. |
+| Activity | Your play sessions, playtime and most played games. Imports playtime from Steam and GOG Galaxy. |
+| Quick menu | Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> to search and start a game from anywhere. |
+| Controller mode | Use an Xbox-compatible controller in the launcher. |
+| Power plan | Can switch Windows to a power plan you choose while you play, and back after. |
+| Shortcuts | Desktop shortcuts for games and for apps-only profiles. |
 
 The launcher follows your Windows language: English, Deutsch, Hrvatski, Français, Español, Русский or Norsk.
 
@@ -52,7 +51,11 @@ Want a clean Windows 11 tuned for gaming, with an app for its settings? Look at 
 
 ## Help and bugs
 
-Read the [documentation](docs/README.md) first. For questions, ideas and bugs, join our [Discord](https://discord.gg/DSuF6XgXMG). Bugs are only reported there.
+- **A game is missing:** check its store under **Settings > Game detection** and scan again, or add the game by hand.
+- **Discord or OBS stays open after the game:** turn on **Close apps when the game exits** in the profile.
+- **The quick menu does not open:** another program may use the shortcut. Choose another one under **Settings > Quick menu**.
+
+For questions, ideas and bugs, join our [Discord](https://discord.gg/DSuF6XgXMG). Bugs are only reported there.
 
 ## Build from source
 
