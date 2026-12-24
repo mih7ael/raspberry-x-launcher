@@ -3,7 +3,9 @@
 </h1>
 
 <p align="center">
+  <a href="https://raspberryx.net/launcher/"><img alt="Website: visit" src="https://img.shields.io/badge/Website-Visit-E3114B?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="https://discord.gg/DSuF6XgXMG"><img alt="Discord: join" src="https://img.shields.io/badge/Discord-Join-E3114B?style=for-the-badge&logo=discord&logoColor=white"></a>
+  <a href="https://raspberryx.net/docs/launcher/"><img alt="Documentation: read" src="https://img.shields.io/badge/Documentation-Read-E3114B?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
   <a href="https://github.com/mih7ael/raspberry-x-launcher/releases/latest"><img alt="Download the latest version" src="https://img.shields.io/github/v/release/mih7ael/raspberry-x-launcher?style=for-the-badge&label=Download&logo=github&logoColor=white&color=E3114B"></a>
   <a href="https://github.com/mih7ael/raspberry-x-os"><img alt="Raspberry X OS: view" src="docs/rx-os.svg"></a>
 </p>
@@ -52,7 +54,7 @@ The launcher follows your Windows language: English, Deutsch, Hrvatski, Françai
 - **Discord or OBS stays open after the game:** turn on **Close apps when the game exits** in the profile.
 - **The quick menu does not open:** another program may use the shortcut. Choose another one under **Settings > Quick menu**.
 
-For questions, ideas and bugs, join our [Discord](https://discord.gg/DSuF6XgXMG). Bugs are only reported there.
+More help is in the [documentation](https://raspberryx.net/docs/launcher/). For questions, ideas and bugs, join our [Discord](https://discord.gg/DSuF6XgXMG). Bugs are only reported there.
 
 ## Build from source
 
