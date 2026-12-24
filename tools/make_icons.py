@@ -13,7 +13,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-BRAND = ROOT / "assets/brand"
+BRAND = ROOT / "branding"
 OUT = ROOT / "src-tauri/icons"
 ICO_SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 PNGS = [("32x32.png", 32), ("128x128.png", 128), ("128x128@2x.png", 256), ("icon.png", 512)]
