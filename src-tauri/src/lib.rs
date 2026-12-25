@@ -505,6 +505,7 @@ pub fn run() {
             commands::open_data_folder,
             commands::open_link,
             commands::check_update,
+            commands::check_update_now,
             commands::exit_app,
         ])
         .build(tauri::generate_context!())

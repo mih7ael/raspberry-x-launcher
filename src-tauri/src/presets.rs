@@ -38,7 +38,10 @@ const PRESETS: &[Preset] = &[
     Preset { name: "Steam", paths: &[r"%ProgramFiles(x86)%\Steam\steam.exe", r"%ProgramFiles%\Steam\steam.exe"], start: Start::Exe },
     Preset {
         name: "Epic Games Launcher",
-        paths: &[r"%ProgramFiles(x86)%\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe"],
+        paths: &[
+            r"%LOCALAPPDATA%\Epic Games\Launcher\EpicGamesLauncher.exe",
+            r"%ProgramFiles(x86)%\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe",
+        ],
         start: Start::Exe,
     },
     Preset { name: "TeamSpeak", paths: &[r"%LOCALAPPDATA%\Programs\TeamSpeak\TeamSpeak.exe"], start: Start::Exe },

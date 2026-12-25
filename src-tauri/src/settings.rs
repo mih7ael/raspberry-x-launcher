@@ -83,7 +83,7 @@ pub struct Settings {
     /// System-wide shortcut that opens the quick menu.
     pub quick_launcher: bool,
     pub quick_launcher_shortcut: String,
-    /// Navigate Raspberry X with an Xbox-compatible controller. Off by default; the
+    /// Navigate Raspberry X with a controller of any brand. Off by default; the
     /// controller is only read while this is on and Raspberry X is in front.
     pub controller_mode: bool,
     /// Power plan (Windows GUID) turned on while a game runs; `None` leaves

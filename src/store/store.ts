@@ -1,6 +1,7 @@
 // Minimal global store built on useSyncExternalStore. Components subscribe to
 // the slices they need, so unrelated updates do not re-render them.
 import { useSyncExternalStore } from "react";
+import type { PadKind } from "../lib/gamepad";
 import type { Collection, ProfileRun, Session, Game, LaunchPreview, LaunchStatus, Profile, ScanResult, Settings } from "../api/types";
 
 export type LibraryScope =
@@ -9,8 +10,8 @@ export type LibraryScope =
 
 export type CollectionDialog = { mode: "new"; parentId: number | null; smart: boolean } | { mode: "edit"; id: number } | null;
 
-export type Page = "home" | "library" | "profiles" | "activity" | "settings";
-export type SettingsSection = "general" | "appearance" | "detection" | "launching" | "quick" | "controller" | "about";
+export type Page = "home" | "library" | "profiles" | "activity" | "settings" | "about";
+export type SettingsSection = "general" | "appearance" | "detection" | "launching" | "quick" | "controller";
 
 export interface Toast {
   id: number;
@@ -58,6 +59,8 @@ export interface State {
   activityGameId: number | null;
   /** A controller is being used (controller mode): show button hints. */
   padActive: boolean;
+  /** Which controller it is, for the names of the buttons. */
+  padKind: PadKind;
   /** Profiles page: view a profile's details or edit it. */
   profileMode: "view" | "edit";
   /** Settings page: the section shown (chosen from the sidebar). */
@@ -97,6 +100,7 @@ let state: State = {
   sessions: null,
   activityGameId: null,
   padActive: false,
+  padKind: "any",
   profileMode: "view",
   settingsSection: "general",
   toasts: [],

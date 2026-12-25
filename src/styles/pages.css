@@ -674,11 +674,6 @@
 .pick-item:hover {
   background: var(--hover);
 }
-.pick-item input {
-  accent-color: var(--accent);
-  width: 15px;
-  height: 15px;
-}
 .pick-text {
   flex: 1;
   min-width: 0;
@@ -698,56 +693,84 @@
 }
 
 /* ---------- settings ---------- */
-.settings-body {
-  max-width: 780px;
+.page-settings {
+  max-width: 1080px;
+  margin: 0 auto;
 }
-.settings-section {
-  margin-bottom: 34px;
+.settings-card {
+  margin-bottom: 14px;
+  padding: 4px 18px;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.settings-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+}
+.settings-card-head h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
 }
 .setting-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 14px 0;
-  border-top: 1px solid var(--border);
+  gap: 20px;
+  min-height: 58px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.setting-row:last-child {
+  border-bottom: 0;
 }
 .setting-row.is-disabled .setting-text {
   opacity: 0.5;
 }
 .setting-text {
+  flex: 1;
   min-width: 0;
 }
 .setting-title {
-  font-weight: 500;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 .setting-desc {
   font-size: var(--fs-sm);
   color: var(--text-2);
-  margin-top: 2px;
-  max-width: 520px;
+  overflow-wrap: anywhere;
 }
 .setting-control {
   flex: none;
   display: flex;
   align-items: center;
   gap: 8px;
+  max-width: 70%;
 }
-.setting-block {
-  padding: 14px 0;
-  border-top: 1px solid var(--border);
+.card-text {
+  padding-bottom: 14px;
+}
+.settings-card > .hint-box {
+  margin: 12px 0;
+}
+.settings-card > .pad-map {
+  margin: 14px 0;
 }
 .platform-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 10px;
-  margin-top: 12px;
+  margin: 14px 0;
 }
 .folder-list,
 .backup-list {
   list-style: none;
   padding: 0;
-  margin: 4px 0 0;
+  margin: 0 0 14px;
   display: grid;
   gap: 4px;
 }
@@ -769,51 +792,18 @@
   flex: 1;
 }
 
-.about {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 18px 28px;
-  align-items: center;
-  padding: 18px 0;
-  border-top: 1px solid var(--border);
-}
-.about-logo {
-  flex: none;
+.about-word {
+  width: auto;
+  height: 106px;
+  padding: 20px 0 16px;
 }
 
 .setting-note {
   font-size: var(--fs-sm);
   line-height: 1.5;
-  margin-top: 10px;
-  max-width: 760px;
+  margin: 0;
+  padding: 12px 0;
 }
-
-.about-text {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-}
-/* Below the logo too, so all buttons fit in one row. */
-.about-actions {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.about-update {
-  color: var(--accent-text);
-  font-weight: 600;
-}
-.about-path {
-  font-size: var(--fs-sm);
-}
-/* Too long for the rest of the line: the whole path moves down, not its last letters. */
-.about-path .mono {
-  display: inline-block;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
 
 /* ---------- profile game options & notes ---------- */
 .env-list {

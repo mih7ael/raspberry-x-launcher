@@ -1,11 +1,42 @@
-// Controller mode: navigate Raspberry X with an Xbox-compatible controller through
-// the browser Gamepad API (no extra dependency).
+// Controller mode: navigate Raspberry X with a controller (PlayStation, Xbox,
+// Nintendo and others) through the browser Gamepad API (no extra dependency).
+// Buttons are numbered by their place, so every brand works the same.
 //
 // Cost: nothing while the setting is off (no listeners at all). While it is on,
 // the controller is read once per frame only while a controller is connected,
 // the window is visible and Raspberry X has focus; otherwise the loop stops.
 
 const BTN = { A: 0, B: 1, X: 2, Y: 3, LB: 4, RB: 5, MENU: 9, UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15 } as const;
+
+/** Whose button names to show. "any": no controller was used yet. */
+export type PadKind = "any" | "playstation" | "xbox" | "nintendo";
+export type PadButton = "A" | "B" | "X" | "Y" | "LB" | "RB" | "MENU";
+
+/** What is printed on the buttons, by their place on an Xbox controller. */
+const NAMES: Record<Exclude<PadKind, "any">, Record<PadButton, string>> = {
+  playstation: { A: "✕", B: "○", X: "□", Y: "△", LB: "L1", RB: "R1", MENU: "Options" },
+  xbox: { A: "A", B: "B", X: "X", Y: "Y", LB: "LB", RB: "RB", MENU: "☰" },
+  nintendo: { A: "B", B: "A", X: "Y", Y: "X", LB: "L", RB: "R", MENU: "+" },
+};
+
+export function padButton(kind: PadKind, b: PadButton): string {
+  return kind === "any" ? `${NAMES.playstation[b]} / ${NAMES.xbox[b]}` : NAMES[kind][b];
+}
+
+/** The two buttons that change the page. */
+export function padPages(kind: PadKind): string {
+  const pair = (k: Exclude<PadKind, "any">) => `${NAMES[k].LB} ${NAMES[k].RB}`;
+  return kind === "any" ? `${pair("playstation")} / ${pair("xbox")}` : pair(kind);
+}
+
+/** The brand from the controller's id, e.g. "Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)". */
+export function padKind(id: string): PadKind {
+  const s = id.toLowerCase();
+  if (/054c|dualsense|dualshock|playstation/.test(s)) return "playstation";
+  if (/057e|nintendo|joy-con/.test(s)) return "nintendo";
+  return "xbox";
+}
+
 type Dir = "up" | "down" | "left" | "right";
 
 export interface PadHandlers {
@@ -17,6 +48,8 @@ export interface PadHandlers {
   search: () => void;
   /** Controller used or put away: show or hide the button hints. */
   active: (on: boolean) => void;
+  /** Another kind of controller is used now. */
+  kind: (kind: PadKind) => void;
 }
 
 let handlers: PadHandlers | null = null;
@@ -24,6 +57,9 @@ let frame = 0;
 let enabled = false;
 let lastInput = 0;
 let shownActive = false;
+let shownKind: PadKind = "any";
+/** Slot of the controller that was used last. */
+let current = -1;
 const pressed = new Set<number>();
 let held: { dir: Dir; next: number } | null = null;
 
@@ -136,6 +172,14 @@ function onPress(b: number) {
   }
 }
 
+/** Older controllers without a known layout report the D-pad as one axis: 8 steps, clockwise from up. */
+function readHat(p: Gamepad): Dir | null {
+  const v = p.axes[9];
+  if (p.mapping === "standard" || v === undefined || v < -1.01 || v > 1.01) return null;
+  const step = Math.round((v + 1) * 3.5);
+  return step === 0 ? "up" : step === 2 ? "right" : step === 4 ? "down" : step === 6 ? "left" : null;
+}
+
 function readDir(p: Gamepad): Dir | null {
   const ax = p.axes[0] ?? 0;
   const ay = p.axes[1] ?? 0;
@@ -143,7 +187,26 @@ function readDir(p: Gamepad): Dir | null {
   if (p.buttons[BTN.DOWN]?.pressed || ay > 0.6) return "down";
   if (p.buttons[BTN.LEFT]?.pressed || ax < -0.6) return "left";
   if (p.buttons[BTN.RIGHT]?.pressed || ax > 0.6) return "right";
-  return null;
+  return readHat(p);
+}
+
+/** The controller in use. Another one takes over when one of its buttons is pressed. */
+function pickPad(): Gamepad | undefined {
+  const pads = navigator.getGamepads().filter((p): p is Gamepad => !!p && p.connected);
+  const last = pads.find((p) => p.index === current);
+  const busy = (p: Gamepad) => p.buttons.some((b) => b.pressed);
+  const p = last && busy(last) ? last : (pads.find(busy) ?? last ?? pads[0]);
+  if (p && p.index !== current) {
+    current = p.index;
+    pressed.clear();
+    held = null;
+  }
+  const kind = p ? padKind(p.id) : "any";
+  if (p && kind !== shownKind) {
+    shownKind = kind;
+    handlers?.kind(kind);
+  }
+  return p;
 }
 
 function setActive(on: boolean) {
@@ -159,8 +222,7 @@ function loop(now: number) {
   // Schedule the next frame first, so an error in one press can't stop the
   // controller until Raspberry X is refocused.
   frame = requestAnimationFrame(loop);
-  const pads = navigator.getGamepads().filter((p): p is Gamepad => !!p && p.connected);
-  const p = pads[0];
+  const p = pickPad();
   if (p) {
     for (const b of [BTN.A, BTN.B, BTN.X, BTN.Y, BTN.LB, BTN.RB, BTN.MENU]) {
       const down = !!p.buttons[b]?.pressed;

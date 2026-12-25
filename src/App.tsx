@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { setControllerMode } from "./lib/gamepad";
+import { padButton, padPages, setControllerMode } from "./lib/gamepad";
 import { LaunchDialog, LaunchReport } from "./components/LaunchViews";
 import { ConfirmDialog, Toasts } from "./components/Overlays";
 import { Sidebar, TitleBar } from "./components/Shell";
@@ -9,22 +9,24 @@ import { LibraryPage } from "./pages/LibraryPage";
 import { LibraryDialogs } from "./components/LibraryDialogs";
 import { ActivityPage } from "./pages/ActivityPage";
 import { ProfilesPage } from "./pages/ProfilesPage";
+import { AboutPage } from "./pages/AboutPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { init, navigate } from "./store/actions";
 import { getState, setState, useStore, type Page } from "./store/store";
 
 import { t } from "./i18n";
-const PAD_PAGES: Page[] = ["home", "library", "profiles", "activity", "settings"];
+const PAD_PAGES: Page[] = ["home", "library", "profiles", "activity", "settings", "about"];
 
 /** Controller buttons, shown while a controller is in use. */
 function PadHints() {
+  const kind = useStore((s) => s.padKind);
   const hints: [string, string][] = [
-    ["A", t("Select")],
-    ["B", t("Back")],
-    ["Y", t("Play")],
-    ["X", t("Options")],
-    ["LB RB", t("Pages")],
-    ["☰", t("Search")],
+    [padButton(kind, "A"), t("Select")],
+    [padButton(kind, "B"), t("Back")],
+    [padButton(kind, "Y"), t("Play")],
+    [padButton(kind, "X"), t("Options")],
+    [padPages(kind), t("Pages")],
+    [padButton(kind, "MENU"), t("Search")],
   ];
   return (
     <div className="pad-hints" aria-hidden="true">
@@ -68,6 +70,7 @@ export function App() {
       },
       search: focusSearch,
       active: (on) => setState({ padActive: on }),
+      kind: (padKind) => setState({ padKind }),
     });
   }, [controllerMode]);
 
@@ -120,6 +123,7 @@ export function App() {
           {page === "profiles" && <ProfilesPage />}
           {page === "activity" && <ActivityPage />}
           {page === "settings" && <SettingsPage />}
+          {page === "about" && <AboutPage />}
         </main>
       </div>
       <GameDialog />

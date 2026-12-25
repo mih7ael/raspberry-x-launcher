@@ -151,7 +151,7 @@ export interface Settings {
   gameStartTimeoutSecs: number;
   quickLauncher: boolean;
   quickLauncherShortcut: string;
-  /** Navigate with an Xbox-compatible controller (off by default). */
+  /** Navigate with a controller of any brand (off by default). */
   controllerMode: boolean;
   /** Power plan id turned on while playing; null = leave it alone. */
   gamingPowerPlan: string | null;

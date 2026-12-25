@@ -39,14 +39,22 @@ pub fn check(current: &str) -> Option<String> {
     if let Some(done) = RESULT.lock().ok().and_then(|r| r.clone()) {
         return done;
     }
-    let found = match crate::net::get(LATEST, 512 * 1024) {
-        Ok(Some(body)) => newer_from(&body, current),
-        _ => None,
-    };
+    check_now(current).unwrap_or_else(|| {
+        if let Ok(mut r) = RESULT.lock() {
+            *r = Some(None);
+        }
+        None
+    })
+}
+
+/// Ask GitHub now. `None`: it cannot be reached. `Some(None)`: this is the newest version.
+pub fn check_now(current: &str) -> Option<Option<String>> {
+    let body = crate::net::get(LATEST, 512 * 1024).ok()??;
+    let found = newer_from(&body, current);
     if let Ok(mut r) = RESULT.lock() {
         *r = Some(found.clone());
     }
-    found
+    Some(found)
 }
 
 #[cfg(test)]

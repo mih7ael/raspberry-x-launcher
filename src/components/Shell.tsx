@@ -3,8 +3,8 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useEffect, useState } from "react";
 import type { LaunchStatus } from "../api/types";
 import { api } from "../api/client";
-import { navigate, notifyError, openLaunchReport, openProfile, openSettings, updateSettings } from "../store/actions";
-import { setState, useSettings, useStore, type Page, type SettingsSection } from "../store/store";
+import { navigate, notifyError, openLaunchReport, openProfile, updateSettings } from "../store/actions";
+import { setState, useSettings, useStore, type Page } from "../store/store";
 import { IconButton } from "./Controls";
 import { Icon, type IconName } from "./Icon";
 import { LibraryNav } from "./LibraryNav";
@@ -84,6 +84,8 @@ const NAV: { page: Page; label: string; icon: IconName }[] = [
   { page: "activity", label: t("Activity"), icon: "activity" },
   { page: "settings", label: t("Settings"), icon: "settings" },
 ];
+/** At the bottom of the sidebar, like in Raspberry X Manager. */
+const ABOUT: (typeof NAV)[number] = { page: "about", label: t("About"), icon: "info" };
 
 function stateLabel(s: LaunchStatus): string {
   switch (s.state) {
@@ -167,55 +169,24 @@ export function StepIcon({ result }: { result: string }) {
   }
 }
 
-export const SETTINGS_SECTIONS: { id: SettingsSection; label: string; icon: IconName }[] = [
-  { id: "general", label: t("General"), icon: "settings" },
-  { id: "appearance", label: t("Appearance"), icon: "sun" },
-  { id: "detection", label: t("Game detection"), icon: "search" },
-  { id: "launching", label: t("Launching"), icon: "zap" },
-  { id: "quick", label: t("Quick menu"), icon: "search" },
-  { id: "controller", label: t("Controller"), icon: "gamepad" },
-  { id: "about", label: t("About"), icon: "info" },
-];
-
-function NavItems({ compact }: { compact: boolean }) {
-  const page = useStore((s) => s.page);
-  const section = useStore((s) => s.settingsSection);
+function NavItem({ item, compact }: { item: (typeof NAV)[number]; compact: boolean }) {
+  const active = useStore((s) => s.page) === item.page;
+  const opens = item.page === "library";
   return (
-    <>
-      {NAV.map((n) => (
-        <div key={n.page} className="nav-group">
-          <button
-            className={`nav-item ${page === n.page ? "is-active" : ""}`}
-            aria-current={page === n.page ? "page" : undefined}
-            aria-expanded={n.page === "settings" || n.page === "library" ? page === n.page : undefined}
-            title={compact ? n.label : undefined}
-            onClick={() => void (n.page === "settings" ? openSettings(page === "settings" ? section : "general") : navigate(n.page))}
-          >
-            <Icon name={n.icon} size={18} />
-            {!compact && <span>{n.label}</span>}
-            {!compact && (n.page === "settings" || n.page === "library") && (
-              <Icon name="chevronDown" size={14} className={`nav-chevron ${page === "settings" ? "is-open" : ""}`} />
-            )}
-          </button>
-          {n.page === "library" && page === "library" && <LibraryNav compact={compact} />}
-          {n.page === "settings" && page === "settings" && (
-            <div className="nav-sub" role="group" aria-label={t("Settings sections")}>
-              {SETTINGS_SECTIONS.map((x) => (
-                <button
-                  key={x.id}
-                  className={`nav-subitem ${section === x.id ? "is-active" : ""}`}
-                  aria-current={section === x.id ? "true" : undefined}
-                  title={compact ? x.label : undefined}
-                  onClick={() => setState({ settingsSection: x.id })}
-                >
-                  {compact ? <Icon name={x.icon} size={15} /> : <span>{x.label}</span>}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      ))}
-    </>
+    <div className="nav-group">
+      <button
+        className={`nav-item ${active ? "is-active" : ""}`}
+        aria-current={active ? "page" : undefined}
+        aria-expanded={opens ? active : undefined}
+        title={compact ? item.label : undefined}
+        onClick={() => void navigate(item.page)}
+      >
+        <Icon name={item.icon} size={18} />
+        {!compact && <span>{item.label}</span>}
+        {!compact && opens && <Icon name="chevronDown" size={14} className={`nav-chevron ${active ? "is-open" : ""}`} />}
+      </button>
+      {opens && active && <LibraryNav compact={compact} />}
+    </div>
   );
 }
 
@@ -232,7 +203,7 @@ function UpdateNote({ collapsed }: { collapsed: boolean }) {
           <Icon name="download" size={15} />
         </button>
       ) : (
-        <button type="button" className="np-item" onClick={open} title={t("Open the download page")}>
+        <button type="button" className="np-item update-card" onClick={open} title={t("Open the download page")}>
           <div className="np-head">
             <Icon name="download" size={14} className="update-icon" />
             <span className="truncate np-name">{label}</span>
@@ -253,11 +224,16 @@ export function Sidebar() {
         {collapsed ? <LogoMark height={32} /> : <Wordmark />}
       </div>
       <div className="nav">
-        <NavItems compact={collapsed} />
+        {NAV.map((n) => (
+          <NavItem key={n.page} item={n} compact={collapsed} />
+        ))}
       </div>
       <div className="sidebar-fill" data-tauri-drag-region />
       <NowPlaying collapsed={collapsed} />
       <UpdateNote collapsed={collapsed} />
+      <div className="nav nav-end">
+        <NavItem item={ABOUT} compact={collapsed} />
+      </div>
       <div className="sidebar-foot">
         <IconButton
           icon="sidebar"

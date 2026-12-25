@@ -3,34 +3,37 @@ import { t } from "../i18n";
 import { ShortcutButton } from "../components/ShortcutButton";
 import { api } from "../api/client";
 import type { CardSize, CloseStore, HotkeyStatus, LibraryView, PowerPlan } from "../api/types";
-import { Button, IconButton, Segmented, Select, SettingRow, Toggle } from "../components/Controls";
-import { Wordmark } from "../components/Logo";
-import { SETTINGS_SECTIONS } from "../components/Shell";
+import { Button, Card, IconButton, Segmented, Select, SettingRow, Tabs, Toggle } from "../components/Controls";
 import { DETECTABLE, PLATFORM_LABELS } from "../lib/format";
+import { padButton, padPages, type PadKind } from "../lib/gamepad";
 import { pickFolder } from "../lib/pickers";
 import { confirmAction, notify, notifyError, replaceSettings, scanLibrary, updateSettings } from "../store/actions";
-import { setState, useSettings, useStore } from "../store/store";
+import { setState, useSettings, useStore, type SettingsSection } from "../store/store";
 
-/** One section at a time; the section is chosen under Settings in the sidebar. */
+const TABS: { id: SettingsSection; label: string }[] = [
+  { id: "general", label: t("General") },
+  { id: "appearance", label: t("Appearance") },
+  { id: "detection", label: t("Game detection") },
+  { id: "launching", label: t("Launching") },
+  { id: "quick", label: t("Quick menu") },
+  { id: "controller", label: t("Controller") },
+];
+
+/** One tab at a time, like the pages of Raspberry X Manager. */
 export function SettingsPage() {
   const section = useStore((s) => s.settingsSection);
-  const title = SETTINGS_SECTIONS.find((x) => x.id === section)?.label ?? t("Settings");
   return (
     <div className="page page-settings">
       <div className="page-head">
-        <h1>
-{t("Settings")}<span className="count">{title}</span>
-        </h1>
+        <h1>{t("Settings")}</h1>
       </div>
-      <div className="settings-body">
-        {section === "general" && <GeneralSection />}
-        {section === "appearance" && <AppearanceSection />}
-        {section === "detection" && <DetectionSection />}
-        {section === "launching" && <LaunchingSection />}
-        {section === "quick" && <QuickSection />}
-        {section === "controller" && <ControllerSection />}
-        {section === "about" && <AboutSection />}
-      </div>
+      <Tabs label={t("Settings")} tabs={TABS} value={section} onChange={(id) => setState({ settingsSection: id })} />
+      {section === "general" && <GeneralSection />}
+      {section === "appearance" && <AppearanceSection />}
+      {section === "detection" && <DetectionSection />}
+      {section === "launching" && <LaunchingSection />}
+      {section === "quick" && <QuickSection />}
+      {section === "controller" && <ControllerSection />}
     </div>
   );
 }
@@ -56,7 +59,7 @@ function GeneralSection() {
     }
   };
   return (
-    <section className="settings-section">
+    <Card>
       <SettingRow title={t("Start with Windows")} description={t("Open Raspberry X Launcher when you sign in to Windows.")}>
         <Toggle label={t("Start with Windows")} checked={s.startWithWindows} onChange={(v) => updateSettings({ startWithWindows: v })} />
       </SettingRow>
@@ -93,14 +96,14 @@ function GeneralSection() {
 {t("Restore defaults")}
 </Button>
       </SettingRow>
-    </section>
+    </Card>
   );
 }
 
 function AppearanceSection() {
   const s = useSettings();
   return (
-    <section className="settings-section">
+    <Card>
       <SettingRow title={t("Library layout")} description={t("The list shows each game's program icon; the grid shows cover art.")}>
         <Segmented<LibraryView>
           label={t("Library layout")}
@@ -127,7 +130,7 @@ function AppearanceSection() {
       <SettingRow title={t("Show cover art")} description={t("Turn off to show simple name tiles. Uses less memory with large libraries.")}>
         <Toggle label={t("Show cover art")} checked={s.showArtwork} onChange={(v) => updateSettings({ showArtwork: v })} />
       </SettingRow>
-    </section>
+    </Card>
   );
 }
 
@@ -161,7 +164,7 @@ function PowerPlanRow() {
 function LaunchingSection() {
   const s = useSettings();
   return (
-    <section className="settings-section">
+    <Card>
       <PowerPlanRow />
       <SettingRow
         title={t("Wait for game to start")}
@@ -194,7 +197,7 @@ function LaunchingSection() {
 {t("Closed about 20 seconds after the game starts for Epic Games, GOG Galaxy and Battle.net, whose games keep running without them. Steam, EA app and Ubisoft Connect games need their app, so those are closed after the game instead. If a game stops working without its store app, choose \"After the game closes\".")}
 </p>
       )}
-    </section>
+    </Card>
   );
 }
 
@@ -204,7 +207,8 @@ function DetectionSection() {
   const lastScan = useStore((st) => st.lastScan);
 
   return (
-    <section className="settings-section">
+    <>
+      <Card>
       <SettingRow
         title={t("Scan for games")}
         description={
@@ -220,8 +224,8 @@ function DetectionSection() {
       <SettingRow title={t("Scan when Raspberry X starts")} description={t("A quick, one-time check of installed games each time Raspberry X opens.")}>
         <Toggle label={t("Scan when Raspberry X starts")} checked={s.scanOnStartup} onChange={(v) => updateSettings({ scanOnStartup: v })} />
       </SettingRow>
-      <div className="setting-block">
-        <div className="setting-title">{t("Platforms")}</div>
+      </Card>
+      <Card title={t("Platforms")}>
         <div className="setting-desc">{t("Choose which platforms are checked for installed games.")}</div>
         <div className="platform-grid">
           {DETECTABLE.map((p) => (
@@ -235,13 +239,10 @@ function DetectionSection() {
             </label>
           ))}
         </div>
-      </div>
-      <div className="setting-block">
-        <div className="section-row">
-          <div>
-            <div className="setting-title">{t("Extra game folders")}</div>
-            <div className="setting-desc">{t("Each sub-folder with a game program is added to your library — useful for games without a platform.")}</div>
-          </div>
+      </Card>
+      <Card
+        title={t("Extra game folders")}
+        actions={
           <Button
             icon="plus"
             onClick={async () => {
@@ -251,7 +252,9 @@ function DetectionSection() {
           >
 {t("Add folder")}
 </Button>
-        </div>
+        }
+      >
+        <div className="setting-desc card-text">{t("Each sub-folder with a game program is added to your library — useful for games without a platform.")}</div>
         {s.scanFolders.length > 0 && (
           <ul className="folder-list">
             {s.scanFolders.map((f) => (
@@ -262,7 +265,8 @@ function DetectionSection() {
             ))}
           </ul>
         )}
-      </div>
+      </Card>
+      <Card>
       <SettingRow
         title={t("Download cover art")}
         description={t("Look up covers for games without artwork from Steam, GOG and Epic Games. Only the image is downloaded; it is stored in the Raspberry X data folder. When nothing matches, the game's own icon is used.")}
@@ -285,43 +289,10 @@ function DetectionSection() {
         />
       </SettingRow>
       <p className="setting-note faint">
-{t("Detection reads each platform's own install records on every drive, plus the extra folders above. Games installed by copying files without a platform, or by platforms not listed here, can be added with an extra folder or manually. Xbox / Microsoft Store games are found when installed in an Xbox games folder.")}
+{t("Detection reads each platform's own install records on every drive, plus the extra folders above. Games installed by copying files without a platform, or by platforms not listed here, can be added with an extra folder or manually.")}
 </p>
-    </section>
-  );
-}
-
-function AboutSection() {
-  const version = useStore((s) => s.version);
-  const update = useStore((s) => s.update);
-  const dataDir = useStore((s) => s.dataDir);
-  return (
-    <section className="settings-section">
-      <div className="about">
-        <Wordmark className="about-logo" />
-        <div className="about-text">
-          <div>
-{t("Version {version}", { version: version })}
-{update && <span className="about-update">{" · "}{t("Update {version} available", { version: update })}</span>}
-          </div>
-          <div className="faint">{t("No account, no tracking. Raspberry X only goes online to download cover art and to check for updates, and you can turn both off.")}</div>
-          <div className="faint about-path">
-{t("Data folder:")}{" "}<span className="mono">{dataDir}</span>
-          </div>
-        </div>
-        <div className="about-actions">
-          <Button icon="external" onClick={() => void api.openLink("discord").catch(notifyError)}>
-{t("Discord: help and bug reports")}
-</Button>
-          <Button icon="download" onClick={() => void api.openLink("releases").catch(notifyError)}>
-{update ? t("Download update") : t("Releases on GitHub")}
-</Button>
-          <Button icon="folder" onClick={() => void api.openDataFolder().catch(notifyError)}>
-{t("Open data folder")}
-</Button>
-        </div>
-      </div>
-    </section>
+      </Card>
+    </>
   );
 }
 
@@ -333,7 +304,7 @@ function QuickSection() {
     api.hotkeyStatus().then(setStatus, () => setStatus(null));
   }, [s.quickLauncher, s.quickLauncherShortcut]);
   return (
-    <section className="settings-section">
+    <Card>
       <SettingRow
         title={t("Quick menu shortcut")}
         description={t("Opens a small quick menu from anywhere in Windows, without opening Raspberry X: search, play or stop games and switch profiles. While it is on, other programs can't use this key combination.")}
@@ -349,32 +320,33 @@ function QuickSection() {
         />
       </SettingRow>
       {s.quickLauncher && status && (status.error ? <div className="hint-box is-warn" role="alert">{status.error}</div> : status.active && <p className="setting-note faint">{t("{shortcut} is ready.", { shortcut: status.shortcut })}</p>)}
-    </section>
+    </Card>
   );
 }
 
-const PAD_ACTIONS: [string, string][] = [
+const padActions = (kind: PadKind): [string, string][] => [
   [t("D-pad / left stick"), t("Move between items")],
-  ["A", t("Select")],
-  ["B", t("Back / close")],
-  ["Y", t("Play the selected game")],
-  ["X", t("More actions for the selected game")],
-  ["LB / RB", t("Previous / next page")],
-  [t("Menu"), t("Search games")],
+  [padButton(kind, "A"), t("Select")],
+  [padButton(kind, "B"), t("Back / close")],
+  [padButton(kind, "Y"), t("Play the selected game")],
+  [padButton(kind, "X"), t("More actions for the selected game")],
+  [padPages(kind), t("Previous / next page")],
+  [padButton(kind, "MENU"), t("Search games")],
 ];
 
 function ControllerSection() {
   const s = useSettings();
+  const kind = useStore((st) => st.padKind);
   return (
-    <section className="settings-section">
+    <Card>
       <SettingRow
         title={t("Controller mode")}
-        description={t("Use an Xbox-compatible controller to move around Raspberry X, open profiles and play games. Mouse and keyboard keep working. When this is off, Raspberry X doesn't read the controller at all; when it's on, only while Raspberry X is in front.")}
+        description={t("Use a PlayStation, Xbox or other controller to move around Raspberry X, open profiles and play games. Mouse and keyboard keep working. When this is off, Raspberry X doesn't read the controller at all; when it's on, only while Raspberry X is in front.")}
       >
         <Toggle label={t("Controller mode")} checked={s.controllerMode} onChange={(v) => updateSettings({ controllerMode: v })} />
       </SettingRow>
       <div className="pad-map" aria-label={t("Controller buttons")}>
-        {PAD_ACTIONS.map(([b, a]) => (
+        {padActions(kind).map(([b, a]) => (
           <div key={b} className="pad-map-row">
             <kbd>{b}</kbd>
             <span>{a}</span>
@@ -382,6 +354,6 @@ function ControllerSection() {
         ))}
       </div>
       {s.controllerMode && <p className="setting-note faint">{t("Press any button on the controller so Windows hands it to Raspberry X. A bar with the buttons appears at the bottom while a controller is in use.")}</p>}
-    </section>
+    </Card>
   );
 }

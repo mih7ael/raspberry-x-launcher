@@ -878,6 +878,7 @@ pub async fn open_data_folder(state: State<'_, AppState>) -> Cmd<()> {
 #[tauri::command]
 pub async fn open_link(link: String) -> Cmd<()> {
     let url = match link.as_str() {
+        "website" => "https://raspberryx.net",
         "discord" => "https://discord.gg/DSuF6XgXMG",
         "releases" => "https://github.com/mih7ael/raspberry-x-launcher/releases",
         _ => return Err(AppError::new(tr!("Unknown link."))),
@@ -894,6 +895,13 @@ pub async fn check_update(app: AppHandle, state: State<'_, AppState>) -> Cmd<Opt
     }
     let current = app.package_info().version.to_string();
     blocking(move || Ok(crate::update::check(&current))).await
+}
+
+/// The button under About: asks GitHub again, also when the setting is off.
+#[tauri::command]
+pub async fn check_update_now(app: AppHandle) -> Cmd<Option<String>> {
+    let current = app.package_info().version.to_string();
+    blocking(move || crate::update::check_now(&current).ok_or_else(|| AppError::new(tr!("GitHub could not be reached.")))).await
 }
 
 #[tauri::command]

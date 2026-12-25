@@ -1,10 +1,11 @@
 //! EA app: games are found through their "Apps & features" entries
-//! (publisher Electronic Arts). The executable is read from the game's
+//! (publisher Electronic Arts, or removed by the EA installer: games of partner
+//! studios name the studio as publisher). The executable is read from the game's
 //! `__Installer\installerdata.xml` when available. EA games start the EA app
 //! themselves when launched through their executable.
 
 use super::exe_pick::pick_main_exe;
-use super::registry::uninstall_entries;
+use super::registry::{uninstall_entries, UninstallEntry};
 use super::{path_str, DetectedGame};
 use crate::error::AppResult;
 use crate::models::Platform;
@@ -15,7 +16,7 @@ const CLIENTS: &[&str] = &["ea app", "ea desktop", "origin", "ea installer", "ea
 pub fn detect() -> AppResult<Vec<DetectedGame>> {
     let mut out = Vec::new();
     for e in uninstall_entries() {
-        if !e.publisher.to_lowercase().contains("electronic arts") {
+        if !is_ea(&e) {
             continue;
         }
         let lname = e.name.to_lowercase();
@@ -30,6 +31,10 @@ pub fn detect() -> AppResult<Vec<DetectedGame>> {
         out.push(g);
     }
     Ok(out)
+}
+
+fn is_ea(e: &UninstallEntry) -> bool {
+    e.publisher.to_lowercase().contains("electronic arts") || e.uninstall_string.to_lowercase().contains(r"\eainstaller\")
 }
 
 /// `<runtime><launcher><filePath>[HKEY_...\Install Dir]Game.exe</filePath>`
@@ -54,6 +59,14 @@ fn exe_from_installer_data(dir: &Path) -> Option<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn games_of_partner_studios_count() {
+        let entry = |publisher: &str, uninstall: &str| UninstallEntry { key: "k".into(), name: "n".into(), publisher: publisher.into(), install_location: None, uninstall_string: uninstall.into() };
+        assert!(is_ea(&entry("Electronic Arts, Inc.", "")));
+        assert!(is_ea(&entry("Some Studio", r#""C:\Program Files\Common Files\EAInstaller\Game\Cleanup.exe" uninstall_game -autologging"#)));
+        assert!(!is_ea(&entry("Some Studio", r"C:\Other\uninstall.exe")));
+    }
 
     #[test]
     fn reads_installer_data() {

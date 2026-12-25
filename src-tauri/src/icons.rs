@@ -286,7 +286,9 @@ mod tests {
             write_test_link(&lnk("b.lnk"), &kept, "--play 3");
             write_test_link(&lnk("c.lnk"), &dir.path().join("Other.exe"), "--play 3");
             assert!(repair_one(&lnk("a.lnk"), &new).unwrap());
-            assert!(crate::launch::process::same_path(&test_target(&lnk("a.lnk")), &new));
+            // Windows may shorten the temp folder (RASPBE~1), but a shortcut can return the full name.
+            let full = |p: &std::path::Path| std::fs::canonicalize(p).unwrap();
+            assert_eq!(full(&test_target(&lnk("a.lnk"))), full(&new));
             assert!(!repair_one(&lnk("b.lnk"), &new).unwrap(), "the old version is still installed");
             assert!(!repair_one(&lnk("c.lnk"), &new).unwrap(), "not our shortcut");
         }

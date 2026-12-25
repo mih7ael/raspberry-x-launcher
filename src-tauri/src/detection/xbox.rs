@@ -3,10 +3,11 @@
 //! Each game has `Content\MicrosoftGame.config` (identity + executable). The
 //! package family name is resolved from the AppModel repository in the
 //! registry and the game is launched via `shell:AppsFolder\<PFN>!<AppId>`.
-//! Store apps installed elsewhere (protected WindowsApps folder) are not
-//! detected; they can still be added manually.
+//! Games that the Store put into the protected WindowsApps folder are found
+//! through their package. Old Store games without a `MicrosoftGame.config` are
+//! not detected; they can still be added manually.
 
-use super::registry::{open, subkeys, HKCU};
+use super::registry::{open, read_string, subkeys, HKCU};
 use super::{path_str, DetectedGame};
 use crate::error::AppResult;
 use crate::models::Platform;
@@ -34,6 +35,15 @@ pub fn detect() -> AppResult<Vec<DetectedGame>> {
                 if let Some(g) = read_game(&content, &packages) {
                     out.push(g);
                 }
+            }
+        }
+    }
+    for full in &packages {
+        let Some(root) = read_string(HKCU, &format!("{REPO}\\{full}"), "PackageRootFolder") else { continue };
+        if let Some(g) = read_game(Path::new(&root), std::slice::from_ref(full)) {
+            // The same game in an Xbox games folder was found above.
+            if !out.iter().any(|x| x.platform_id == g.platform_id) {
+                out.push(g);
             }
         }
     }
@@ -67,7 +77,9 @@ fn attr(tag: &str, name: &str) -> Option<String> {
 }
 
 fn element<'a>(xml: &'a str, name: &str) -> Option<&'a str> {
-    let start = xml.find(&format!("<{name} "))?;
+    // The name can also be followed by a new line.
+    let open = format!("<{name}");
+    let start = xml.match_indices(&open).map(|(i, _)| i).find(|i| xml[i + open.len()..].starts_with(char::is_whitespace))?;
     let end = xml[start..].find('>')?;
     Some(&xml[start..start + end])
 }
@@ -142,5 +154,11 @@ mod tests {
         assert_eq!(g.name, "Forza Horizon");
         assert_eq!(g.launch_uri.as_deref(), Some("shell:AppsFolder\\Microsoft.Forza_8wekyb3d8bbwe!Game"));
         assert!(g.exe_path.is_some());
+    }
+
+    #[test]
+    fn elements_can_have_line_breaks() {
+        let xml = "<Game><ExecutableList><Executable\n  Name=\"A.exe\"\n  Id=\"Game\"/></ExecutableList></Game>";
+        assert_eq!(attr(element(xml, "Executable").unwrap(), "Name").as_deref(), Some("A.exe"));
     }
 }

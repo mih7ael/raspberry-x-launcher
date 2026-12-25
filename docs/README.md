@@ -12,7 +12,7 @@ All your games in one library. One click starts your game and the apps you use w
 
 - **Collections** are your own groups of games. Smart collections fill themselves by rules.
 - **Activity** shows your play sessions, your playtime and your most played games.
-- **Controller mode** lets you use an Xbox-compatible controller in the launcher. Turn it on under **Settings > Controller**.
+- **Controller mode** lets you use a PlayStation, Xbox or other controller in the launcher. It shows the button names of your controller. Turn it on under **Settings > Controller**.
 - **Shortcuts** on the desktop start a game, or a profile that only opens apps.
 
 The launcher follows your Windows language: English, Deutsch, Hrvatski, Français, Español, Русский or Norsk.

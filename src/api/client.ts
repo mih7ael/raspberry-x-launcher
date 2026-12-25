@@ -76,9 +76,11 @@ export const api = {
   openMain: (page: string | null = null) => invoke<void>("open_main", { page }),
   resetSettings: () => invoke<Settings>("reset_settings"),
   openDataFolder: () => invoke<void>("open_data_folder"),
-  openLink: (link: "discord" | "releases") => invoke<void>("open_link", { link }),
+  openLink: (link: "website" | "discord" | "releases") => invoke<void>("open_link", { link }),
   /** The newer version GitHub has, or null. Asked once per run. */
   checkUpdate: () => invoke<string | null>("check_update"),
+  /** The button under About: asks again, also when the setting is off. */
+  checkUpdateNow: () => invoke<string | null>("check_update_now"),
   exitApp: () => invoke<void>("exit_app"),
 };
 

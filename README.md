@@ -35,7 +35,7 @@ You need 64-bit Windows 10 or 11. To install for all users, use the `.msi` file.
 | Collections | Your own groups of games, or smart collections that fill themselves by rules. |
 | Activity | Your play sessions, playtime and most played games. Imports playtime from Steam and GOG Galaxy. |
 | Quick menu | Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> to search and start a game from anywhere. |
-| Controller mode | Use an Xbox-compatible controller in the launcher. |
+| Controller mode | Use a PlayStation, Xbox or other controller in the launcher. |
 | Power plan | Can switch Windows to a power plan you choose while you play, and back after. |
 | Shortcuts | Desktop shortcuts for games and for apps-only profiles. |
 

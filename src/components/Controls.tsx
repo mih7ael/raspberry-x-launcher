@@ -328,15 +328,42 @@ export function PathInput({
   );
 }
 
+/** A box of settings rows, like in Raspberry X Manager. */
+export function Card({ title, actions, children }: { title?: string; actions?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="settings-card">
+      {title && (
+        <div className="settings-card-head">
+          <h2>{title}</h2>
+          {actions}
+        </div>
+      )}
+      {children}
+    </section>
+  );
+}
+
+export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs: readonly { id: T; label: string }[]; value: T; onChange: (id: T) => void; label: string }) {
+  return (
+    <div className="tabs" role="tablist" aria-label={label}>
+      {tabs.map((x) => (
+        <button key={x.id} type="button" role="tab" aria-selected={value === x.id} className={`tab ${value === x.id ? "is-active" : ""}`} onClick={() => onChange(x.id)}>
+          {x.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /** A settings row: title + description on the left, control on the right. */
-export function SettingRow({ title, description, children, disabled }: { title: string; description?: ReactNode; children: ReactNode; disabled?: boolean }) {
+export function SettingRow({ title, description, children, disabled }: { title: string; description?: ReactNode; children?: ReactNode; disabled?: boolean }) {
   return (
     <div className={`setting-row ${disabled ? "is-disabled" : ""}`}>
       <div className="setting-text">
         <div className="setting-title">{title}</div>
         {description && <div className="setting-desc">{description}</div>}
       </div>
-      <div className="setting-control">{children}</div>
+      {children && <div className="setting-control">{children}</div>}
     </div>
   );
 }
